@@ -261,9 +261,9 @@ html:root .herocard .btn.ghost:hover{background:#fff;color:#071c45;border-color:
     <div class="stripe" aria-hidden="true"></div>
     <span class="eyebrow">A training studio for clinicians</span>
     <h1>Write a DBQ that <span class="grad">holds up.</span></h1>
-    <p class="lede">Learn the transition from clinician to examiner. Practice documenting fictional findings, trace a real public form, and check your work before QA.</p><p><a class="btn primary" href="/dbq-studio/course.html" style="text-decoration:none">Start the examiner path</a></p>
+    <p class="lede">Learn the transition from clinician to examiner. Practice documenting fictional findings, trace a real public form, and check your work before QA.</p><p><a class="btn primary" href="/dbq-studio/course.html" style="text-decoration:none">Start the examiner path</a> <a href="/dbq-studio/pilot.html">See the synthetic QA pilot</a></p>
     <div class="row center">
-      <button class="btn primary lg" data-go="build">Try the builder</button>
+      <button class="btn primary lg" data-go="build">Try the synthetic Builder</button>
       <button class="btn ghost lg" data-go="library">Browse all forms</button>
     </div>
     <p class="fine"><span id="nForms">68</span> guided forms &middot; <span id="nCats">20</span> body systems &middot; every example is synthetic</p>
@@ -272,23 +272,23 @@ html:root .herocard .btn.ghost:hover{background:#fff;color:#071c45;border-color:
   </div>
 
   <div class="preview" aria-label="Preview of the builder">
-    <div class="pv-bar"><span>Knee and Lower Leg</span><span class="pill ok">5 of 8 complete</span></div>
+    <div class="pv-bar"><span>Knee and Lower Leg</span><span class="pill ok">Practice preview</span></div>
     <div class="pv-body">
       <div class="pv-form">
-        <div class="pv-f"><b>Range of motion <span class="pill ok">Complete</span></b><span class="muted">Active flexion 0 to 105 degrees, pain begins at 90. Extension 0 to 0 degrees. Weight-bearing flexion 100 degrees.</span></div>
+        <div class="pv-f"><b>Range of motion <span class="pill ok">Observed</span></b><span class="muted">Active flexion 0 to 105 degrees, pain begins at 90. Extension 0 to 0 degrees. Weight-bearing flexion 100 degrees.</span></div>
         <div class="pv-f"><b>After three repetitions <span class="pill warn">Needs work</span></b><span class="muted">Unable to determine without speculation.</span><span style="color:var(--warn)">&bull; State the result after three repetitions.</span></div>
       </div>
       <div class="pv-side">
         <span class="eyebrow">Coach</span>
-        <div class="ex good"><b>Complete looks like</b>After 3 repetitions flexion 100 degrees with pain. Flare-up flexion about 80 degrees, based on the stair limitation described.</div>
+        <div class="ex good"><b>Example, not a score</b>Record measured post-repetition motion separately. For a flare, use all available evidence to support an estimate or explain why one cannot be made. Stair difficulty alone does not establish an angle.</div>
         <div class="meter"><i style="width:62%;transition:none"></i></div>
       </div>
     </div>
   </div>
 
   <div class="grid g3 trio">
-    <button class="card tile" data-go="library"><span class="n">01</span><h3>Pick any form</h3><p class="muted">Every public VA DBQ, organized by body system, with a link to the official PDF.</p></button>
-    <button class="card tile" data-go="build"><span class="n">02</span><h3>Write with a coach</h3><p class="muted">See a thin answer beside a complete one, and get checked as you type.</p></button>
+    <button class="card tile" data-go="library"><span class="n">01</span><h3>Pick any form</h3><p class="muted">Public DBQ training examples, organized by body system, with a link to the official PDF.</p></button>
+    <button class="card tile" data-go="build"><span class="n">02</span><h3>Write with a coach</h3><p class="muted">Compare supplied fictional answers. The feedback does not determine VA sufficiency.</p></button>
     <button class="card tile" data-go="prompts"><span class="n">03</span><h3>Sharpen with AI</h3><p class="muted">Copy-ready prompts that find gaps and ask questions instead of guessing.</p></button>
   </div>
 
@@ -316,8 +316,8 @@ html:root .herocard .btn.ghost:hover{background:#fff;color:#071c45;border-color:
   <div class="stack" style="gap:20px">
     <div class="head">
       <span class="eyebrow">Library</span>
-      <h1>Every public VA DBQ, by body system</h1>
-      <p class="lede">Open any form in the guided builder, or go straight to the official PDF on VA.gov. VA restricts a few DBQs (hearing loss and tinnitus, TBI and the former POW protocol), so they are not in the public list.</p>
+      <h1>Selected public VA DBQs, by body system</h1>
+      <p class="lede">Use this training selection for orientation. The official <a href="https://www.benefits.va.gov/compensation/dbq_publicdbqs.asp">VA public DBQ catalog</a> lists current forms and restricted forms, including Medical Opinion and Gulf War General Medical Examination. For real exams use the assigned form.</p>
     </div>
     <div class="tools">
       <input id="q" type="search" placeholder="Search, for example knee, sleep, PTSD" aria-label="Search forms">
@@ -332,7 +332,7 @@ html:root .herocard .btn.ghost:hover{background:#fff;color:#071c45;border-color:
   <div class="stack" style="margin-bottom:26px">
     <div class="head">
       <span class="eyebrow">Builder</span>
-      <h1>Fill out a DBQ with a coach beside you</h1>
+      <h1>Practice DBQ documentation with fictional cases</h1>
     </div>
     <div class="row">
       <select id="formSel" class="sel" aria-label="Choose a DBQ"></select>
@@ -340,18 +340,18 @@ html:root .herocard .btn.ghost:hover{background:#fff;color:#071c45;border-color:
       <button class="btn sm" id="clearForm">Clear</button>
       <a class="btn sm" id="officialLink" href="#" target="_blank" rel="noopener">Official form on VA.gov &#8599;</a>
     </div>
-    <div class="notice">The example case is synthetic ("Veteran A"). Do not enter real patient information.</div>
+    <div class="notice">Use supplied fictional examples only. Do not enter real or de-identified claimant information, records, screenshots, or opinions. Practice cues are not VA quality approval.</div>
   </div>
   <div class="builder">
     <div class="stack" id="fields"></div>
     <aside class="coach">
       <div class="card stack">
-        <div class="row" style="justify-content:space-between"><h3>Completeness</h3><span class="small muted" id="score">0 / 0</span></div>
+        <div class="row" style="justify-content:space-between"><h3>Practice feedback</h3><span class="small muted" id="score">0 / 0</span></div>
         <div class="meter"><i id="bar"></i></div>
         <div class="checklist" id="checklist"></div>
       </div>
       <div class="card stack" id="coachCard"></div>
-      <button class="btn" id="copyDraft">Copy draft as text</button>
+      <p class="small muted">No export of a completed DBQ or opinion. <a href="/dbq-studio/training.html#qa">Practice the two-gate QA correction</a>.</p>
     </aside>
   </div>
 </section>
@@ -361,29 +361,25 @@ html:root .herocard .btn.ghost:hover{background:#fff;color:#071c45;border-color:
   <div class="stack" style="gap:30px">
     <div class="head">
       <span class="eyebrow">Prompt lab</span>
-      <h1>Use an AI helper without losing your own voice</h1>
-      <p class="lede">These prompts work in any AI assistant your organization approves. The AI checks and organizes your findings. It does not examine the veteran, and it never invents a measurement.</p>
+      <h1>Practice checking fictional documentation</h1>
+      <p class="lede">The example prompt is for supplied fictional evidence only. Do not use this Studio or prompt to create, interpret, or modify a real medical opinion.</p>
     </div>
     <div class="grid g2">
       <div class="card">
         <h3>Ground rules</h3>
         <ul class="plain rules" style="margin-top:12px">
           <li><b>You are the examiner.</b> Every finding comes from your own exam and the records you reviewed.</li>
-          <li><b>No identifiers.</b> Use fictional materials here. Follow your employer’s policies and authorized systems for real records.</li>
+          <li><b>Fictional only.</b> Do not paste real or de-identified records, claimant information, screenshots, or opinions.</li>
           <li><b>Give it facts, ask for structure.</b> Tell it to list missing details as questions for you.</li>
-          <li><b>Rewrite every rationale in your own words.</b> Repeated wording across veterans looks like a template.</li>
-          <li><b>Read it against the form.</b> Check each line against what you found before you sign.</li>
+          <li><b>Keep clinical judgment with the examiner.</b> Support each finding with the relevant source; preserve the difference between the Veteran’s report and what was measured.</li>
+          <li><b>Read it against the form.</b> Compare each fictional line with its supplied source.</li>
         </ul>
       </div>
       <div class="card">
-        <h3>Why wording matters now</h3>
-        <p style="margin-top:12px" class="small">In March 2026, VA said it would analyze roughly a million older DBQs, going back to about 2010, for fraud patterns. Reporting describes the signals as repeated boilerplate, unusually high volume from one provider, and internal inconsistencies. VA later said the tool would inform future detection and would not revisit finalized claims.</p>
-        <p style="margin-top:10px" class="small">The practical lesson: document specific, individual findings that stay consistent from section to section.</p>
-        <p style="margin-top:10px" class="small muted">Sources: <a href="https://navigatingva.com/2026/03/12/ai_dba_reviews/" target="_blank" rel="noopener">Navigating VA Benefits</a>, <a href="https://www.stripes.com/veterans/2026-03-16/va-drops-plan-to-scan-old-claims-21089238.html" target="_blank" rel="noopener">Stars and Stripes</a></p>
-      </div>
+        <h3>Evidence integrity</h3><p>Check facts against their sources and explain missing or conflicting evidence. Practice feedback identifies teaching cues; it cannot certify an examination or prevent a VA return.</p></div>
     </div>
     <div class="row"><label for="pForm" class="muted small">Prompts for</label><select id="pForm" class="sel"></select></div>
-    <div class="stack" id="promptList"></div>
+    <label for="requestType">Fictional request type</label> <select id="requestType" class="sel"><option value="">Select a request</option><option>Severity only; no opinion requested</option><option>Direct service connection</option><option>Secondary causation</option><option>Secondary aggravation</option><option>Presumption of soundness questions</option><option>Other; follow the exact supplied fictional request</option></select><p class="small muted">Use the wording and standard from the supplied request, not a universal probability rule.</p><div class="stack" id="promptList"></div>
     <div class="stack">
       <h2>What good and weak AI output look like</h2>
       <div class="grid g2" id="outEx"></div>
@@ -487,7 +483,7 @@ const GUIDED={ "Knee_and_Lower_Leg.pdf":"knee","Back_Thoracolumbar_Spine.pdf":"b
 /* ---------- guided form content ---------- */
 const f=(id,sec,label,hint,good,weak,rules,ex)=>({id,sec,label,hint,good,weak,rules:rules||{},ex:ex||""});
 const STUDIO={
-knee:{name:"Knee and Lower Leg",file:"Knee_and_Lower_Leg.pdf",opinionNote:"If the claim needs an opinion on cause, the standard is whether it is at least as likely as not (50% or greater probability), with reasons.",
+knee:{name:"Knee and Lower Leg",file:"Knee_and_Lower_Leg.pdf",opinionNote:"Use the exact assigned fictional request. This exercise does not write medical opinions.",
  fields:[
  f("dx","Section 1 · Diagnosis","Diagnosis, ICD code and date","Name each knee condition, the side, an ICD-10 code and the date of diagnosis.","Right knee degenerative arthritis, M17.11, diagnosed 03/2022 on weight-bearing films.","Knee problem.",{icd:1,date:1},"Right knee degenerative arthritis, M17.11, diagnosed 03/2022."),
  f("hx","Section 2 · Medical history","Onset, course and flare-ups","Describe onset and course. For flare-ups give frequency, duration, triggers and what the veteran cannot do during one.","Onset after a 2008 training injury. Flare-ups about twice a month, lasting 2 to 3 days, triggered by stairs and prolonged standing. During flares cannot climb stairs or squat.","Knee hurts sometimes.",{words:20,num:1,flare:1},"Onset 2008 after a training injury. Flare-ups happen sometimes and hurt."),
@@ -497,7 +493,7 @@ knee:{name:"Knee and Lower Leg",file:"Knee_and_Lower_Leg.pdf",opinionNote:"If th
  f("img","Section 13 · Diagnostic testing","Imaging and other tests","Give the test, date, and the finding. State if arthritis is documented.","Right knee X-ray 03/2022: medial joint space narrowing, small osteophytes. Degenerative arthritis documented.","X-ray done.",{date:1,words:10},""),
  f("func","Section 14 · Functional impact","Effect on work and daily tasks","Name the tasks affected and how: standing, walking, lifting, sitting, stairs. Use time, distance or weight where you can.","Cannot stand more than 30 minutes or walk more than 1 block without stopping. Cannot lift more than 20 pounds from the floor. Sitting jobs are unaffected.","Affects work.",{words:15,num:1},""),
  f("rem","Section 15 · Remarks","Remarks and rationale","Add anything the form did not capture. If an opinion is requested, give the opinion, the facts that support it, and why.","Opinion requested on service connection. It is at least as likely as not that the knee arthritis is related to the 2008 training injury because the injury is documented in the service record, the first imaging after service shows medial narrowing, and no other cause is documented.","It is at least as likely as not related to service.",{words:12,because:1,opinion:1},"")]},
-back:{name:"Back (Thoracolumbar Spine)",file:"Back_Thoracolumbar_Spine.pdf",opinionNote:"For any opinion, use the at least as likely as not (50% or greater) standard and give reasons.",
+back:{name:"Back (Thoracolumbar Spine)",file:"Back_Thoracolumbar_Spine.pdf",opinionNote:"Use the exact assigned fictional request. This exercise does not write medical opinions.",
  fields:[
  f("dx","Section I · Diagnosis","Diagnosis, ICD code and date","List each spine condition with an ICD-10 code and date of diagnosis.","Lumbar degenerative disc disease, M51.36, diagnosed 06/2019 on MRI.","Back pain.",{icd:1,date:1}),
  f("hx","Section II · Medical history","Onset, course and flare-ups","Describe onset, course, flare-up frequency and duration, and the functional loss during a flare.","Gradual onset 2015. Flare-ups about weekly, lasting 1 to 2 days, triggered by lifting and driving over 30 minutes. During flares cannot bend to put on shoes.","Back hurts at times.",{words:20,num:1,flare:1}),
@@ -810,7 +806,7 @@ const SPEC2=[
 
 
 /* ---------- generated guided forms ---------- */
-const GENERIC_NOTE="If the claim needs an opinion on cause, use the at least as likely as not (50% or greater probability) standard and give reasons from the record and your exam.";
+const GENERIC_NOTE="Use the exact fictional request.";
 const slug=fl=>fl.replace(/\.pdf$/,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const GEN=[];
 SPEC2.forEach(s=>{
@@ -852,7 +848,7 @@ function check(fl,val){
   if(r.because&&!/because|due to|based on|since|as evidenced|supported by|specifically/i.test(v)) warn("Give the reason, not just the conclusion.");
   if(r.opinion&&/as likely as not/i.test(v)&&!/because|due to|based on|supported by/i.test(v)) warn("An opinion needs reasons: the facts and the medical logic that support it.");
   if(/\b(see c-?file|per (the )?veteran only|as above|n\/a|unable to (determine|assess))\b/i.test(v)&&!/because|due to|speculation/i.test(v)) warn("Specify what was tested and the result. If you cannot estimate, say exactly why.");
-  if(state==="ok") msgs.push(["ok","Looks complete for this section."]);
+  if(state==="ok") msgs.push(["ok","This fictional answer meets the practice cues checked. It is not a sufficiency decision."]);
   return {state,msgs};
 }
 
@@ -915,16 +911,37 @@ const EX={
 (function(){const by={};FORMS.filter(x=>x.g).forEach(x=>(by[x.cat]=by[x.cat]||[]).push(x));
 $("#formSel").innerHTML=Object.keys(by).map(c=>`<optgroup label="${esc(c)}">${by[c].map(x=>`<option value="${x.g}">${esc(STUDIO[x.g].name)}</option>`).join("")}</optgroup>`).join("");})();
 
+const BACK_ITEMS=[
+ ['3A','Initial ROM','Jordan’s synthetic examiner measured initial forward flexion at 65° on the exam.','Enter the observed 65° as initial ROM.','Copy a prior measurement as today’s value.'],
+ ['3B','Observed repetitive-use ROM','After three observed repetitions, forward flexion measured 55°.','Record the observed 55° after three repetitions.','Use initial ROM (65°) as the post-repetition result.'],
+ ['3C','Repeated use over time','The exam did not follow extended activity. Fictional PT recorded 50° after repeated carrying; Jordan describes matching symptoms over time.','Document the supported estimate of 50°, distinguish it from exam-day measurements, and cite the PT result and history.','Copy 55° from the observed three-repetition test.'],
+ ['3D','Flare-ups','A dated PT visit captured 40° in a comparable flare, and Jordan describes the same limitations. Today’s exam is not during a flare.','Document the supported 40° flare estimate, separate from measured ROM.','Leave it blank merely because a flare was not observed.']
+];
+function backCasePass(values){return BACK_ITEMS.every(([id])=>values[id]==='supported');}
+function renderBackCase(){
+ const values=STATE.backChecklist??={};
+ const limited=values.variant==='limited';
+ const items=BACK_ITEMS.map(x=>x[0]==='3D'&&limited?[x[0],x[1],'A separate fictional variation has no comparable flare measurement. After eliciting frequency, duration, triggers, and activities lost, no record or obtainable history supports an angle.','Document the supported task limits, evidence reviewed, and case-specific reason a numerical estimate is not supportable.','Guess 40° by reusing the other exercise.']:x);
+ $("#fields").innerHTML=`<h3 class="sec">Back DBQ · Section III practice</h3><p>Fictional forward-flexion examples only. The official form requires all applicable testing and fields.</p><label for="backVariant">Flare evidence</label> <select class="sel" id="backVariant"><option value="matched"${limited?'':' selected'}>Comparable flare findings recorded</option><option value="limited"${limited?' selected':''}>Evidence does not support a numeric estimate</option></select>`+items.map(([id,title,evidence,correct,wrong],i)=>{
+  const options=(i%2===0?[["unsupported",wrong],["supported",correct]]:[["supported",correct],["unsupported",wrong]]);
+  return `<fieldset class="field"><legend>${esc(id)} · ${esc(title)}</legend><p>${esc(evidence)}</p>${options.map(([v,t])=>`<label style="display:block;padding:.45rem"><input type="radio" name="back-${id}" value="${v}"${values[id]===v?' checked':''}> ${esc(t)}</label>`).join('')}</fieldset>`;
+ }).join('');
+ const update=()=>{const done=BACK_ITEMS.filter(([id])=>values[id]==='supported').length;$("#score").textContent=done+' / 4';$("#bar").style.width=(25*done)+'%';$("#checklist").innerHTML='<p role="status">'+(backCasePass(values)?'All four fictional decisions supported. This is not a VA pass.':'Not yet: choose a supported answer for each of 3A, 3B, 3C, and 3D.')+'</p>';};
+ $("#fields").onchange=e=>{if(e.target.id==='backVariant'){values.variant=e.target.value;delete values['3D'];renderBackCase();$("#backVariant").focus();}else if(e.target.name?.startsWith('back-')){values[e.target.name.slice(5)]=e.target.value;update();}};
+ $("#coachCard").innerHTML='<h3>Do not combine 3A, 3B, 3C, or 3D</h3><p>3A and 3B are measured here. 3C and 3D are distinct estimates. If an estimate truly is not feasible after reviewing procurable evidence, explain why. Not observed alone is not a reason.</p><p><a href="/dbq-studio/back-worked-jordan.pdf">Open the complete fictional Jordan example</a></p>';
+ update();
+}
+
 function loadForm(k,example){
   cur=k; STATE[k]=STATE[k]||{}; focusId=null;
   if(example||!Object.keys(STATE[k]).length) STATE[k]=Object.assign({},EX[k]);
   $("#formSel").value=k;
-  const S=STUDIO[k]; $("#officialLink").href=BASE+S.file;
+  const S=STUDIO[k]; $("#officialLink").href=BASE+S.file; if(k==="back"){if(example)STATE.backChecklist={};renderBackCase();return;} $("#fields").onchange=null;
   let last=""; $("#fields").innerHTML=S.fields.map(fl=>{
     const hd=fl.sec!==last?`<h3 class="sec">${esc(fl.sec.split(" · ")[0])} ${fl.sec.includes(" · ")?`<span class="muted" style="font-weight:400">· ${esc(fl.sec.split(" · ")[1])}</span>`:""}</h3>`:""; last=fl.sec;
     return hd+`<div class="field" id="fld-${fl.id}"><label for="in-${fl.id}"><span>${esc(fl.label)}</span><span class="pill" id="st-${fl.id}"></span></label>
       <div class="small muted">${esc(fl.hint)}</div>
-      <textarea id="in-${fl.id}" data-id="${fl.id}" spellcheck="true"></textarea>
+      <textarea id="in-${fl.id}" data-id="${fl.id}" readonly aria-label="Supplied fictional sample"></textarea>
       <div class="msgs" id="m-${fl.id}"></div></div>`}).join("");
   S.fields.forEach(fl=>{$("#in-"+fl.id).value=STATE[k][fl.id]||""});
   evalAll(); showCoach(S.fields[0].id);
@@ -935,7 +952,7 @@ function evalAll(){
   S.fields.forEach(fl=>{
     const res=check(fl,STATE[cur][fl.id]); if(res.state==="ok") done++;
     const pill=$("#st-"+fl.id); pill.className="pill "+(res.state==="ok"?"ok":res.state==="warn"?"warn":"bad");
-    pill.textContent=res.state==="ok"?"Complete":res.state==="warn"?"Needs work":"Empty";
+    pill.textContent=res.state==="ok"?"Cue met":res.state==="warn"?"Needs work":"Empty";
     $("#m-"+fl.id).innerHTML=res.msgs.map(([t,m])=>`<span style="color:var(--${t==="ok"?"ok":t==="warn"?"warn":"bad"})">${t==="ok"?"✓":"•"} ${esc(m)}</span>`).join("");
     const b=document.createElement("button"); b.innerHTML=`<span class="dot ${res.state==="ok"?"ok":res.state==="warn"?"warn":""}"></span>${esc(fl.label)}`;
     b.onclick=()=>{$("#in-"+fl.id).focus();$("#fld-"+fl.id).scrollIntoView({behavior:"smooth",block:"center"})};
@@ -950,17 +967,15 @@ function showCoach(id){
   $("#coachCard").innerHTML=`<span class="eyebrow">Coach · ${esc(fl.sec)}</span><h3>${esc(fl.label)}</h3>
     <p class="small">${esc(fl.hint)}</p>
     <div class="ex weak"><b>Too thin</b>${esc(fl.weak)}</div>
-    <div class="ex good"><b>Complete</b>${esc(fl.good)}</div>
-    <button class="btn sm" id="useGood">Insert the complete example as a starting point</button>
-    <p class="small muted">${esc(S.opinionNote)}</p>`;
-  $("#useGood").onclick=()=>{const t=$("#in-"+id);t.value=fl.good;STATE[cur][id]=fl.good;evalAll();toast("Example inserted. Replace it with your own findings.")};
+    <div class="ex good"><b>Supplied fictional example</b>${esc(fl.good)}</div>
+    <button class="btn sm" id="useGood">Show the supplied fictional example</button>
+    <p class="small muted">Practice only. Follow the exact assigned request and authorized form.</p>`;
+  $("#useGood").onclick=()=>{const t=$("#in-"+id);t.value=fl.good;STATE[cur][id]=fl.good;evalAll();toast("Supplied fictional example shown.")};
 }
-$("#fields").addEventListener("input",e=>{const t=e.target.closest("textarea");if(!t)return;STATE[cur][t.dataset.id]=t.value;evalAll()});
 $("#fields").addEventListener("focusin",e=>{const t=e.target.closest("textarea");if(t&&t.dataset.id!==focusId)showCoach(t.dataset.id)});
 $("#formSel").addEventListener("change",e=>loadForm(e.target.value,!Object.keys(STATE[e.target.value]||{}).length));
 $("#loadEx").onclick=()=>{loadForm(cur,true);toast("Example case loaded")};
-$("#clearForm").onclick=()=>{STATE[cur]={};loadForm(cur,false);STUDIO[cur].fields.forEach(fl=>{$("#in-"+fl.id).value=""});evalAll();toast("Cleared")};
-$("#copyDraft").onclick=()=>{const S=STUDIO[cur];copy(S.name+" DBQ draft\n\n"+S.fields.map(fl=>fl.sec+" · "+fl.label+"\n"+(STATE[cur][fl.id]||"[not completed]")).join("\n\n"))};
+$("#clearForm").onclick=()=>{if(cur==="back"){STATE.backChecklist={};renderBackCase();return;}STATE[cur]={};loadForm(cur,false);STUDIO[cur].fields.forEach(fl=>{$("#in-"+fl.id).value=""});evalAll();toast("Cleared")};
 /* ---------- prompts ---------- */
 const KEY={
  knee:["diagnosis with ICD code and date","flare-up frequency, duration and triggers","active and passive range of motion in degrees, with and without weight-bearing","result after three repetitions","flare-up estimate or the specific reason none can be given","stability tests","imaging with date","functional impact on standing, walking, lifting"],
@@ -974,59 +989,13 @@ const KEY={
 GEN.forEach(k=>{const F=STUDIO[k].fields;KEY[k]=F.map(x=>x.label.charAt(0).toLowerCase()+x.label.slice(1));EX[k]={dx:F[0].good,hx:F[1].weak};});
 $("#pForm").innerHTML=$("#formSel").innerHTML;
 function renderPrompts(){
-  const k=$("#pForm").value, name=STUDIO[k].name, items=KEY[k].map(x=>"- "+x).join("\n");
-  const P=[
-   ["1. Find what is missing","Practice only with a fictional draft. Follow your employer’s authorized workflow for real reports.",
-`You are helping me review a draft of the "${name}" Disability Benefits Questionnaire. I am the examiner and I will make all clinical findings.
-
-For each section of the form, tell me whether my draft is complete, vague, or missing. A complete ${name} DBQ includes:
-${items}
-
-Rules:
-- Do not add findings or numbers I did not give you.
-- For each gap, write a short question I should answer from my own exam.
-- Flag any place where two sections disagree.
-
-Fictional practice draft:
-[PASTE DRAFT HERE]`],
-   ["2. Turn my exam notes into section language","Use when your notes are shorthand and the DBQ needs full sentences.",
-`Below are fictional exam notes for the "${name}" DBQ. Rewrite them as clear, specific findings for the section I name, using only facts in my notes.
-
-If a detail the form asks for is not in my notes, do not guess. Add it to a list titled "Questions for the examiner."
-
-Section: [SECTION NAME]
-Notes:
-[PASTE NOTES HERE]`],
-   ["3. Outline the reasoning for an opinion","Use only when an opinion is requested. You write the final wording.",
-`I am asked for a medical opinion on the "${name}" DBQ. The standard is "at least as likely as not" (50% or greater probability).
-
-Using only the facts below, outline the reasoning in this order:
-1. Records and findings I relied on
-2. The medical principle that connects them
-3. How that principle applies to this veteran
-4. Other possible causes I considered, and why they are more or less likely
-5. My conclusion
-
-Mark any step where the facts I gave are not enough. Do not write the conclusion for me.
-
-Facts:
-[PASTE FACTS HERE]`],
-   ["4. Play the skeptical reviewer","Run it last to catch weak spots.",
-`Act as a careful claims reviewer reading my completed "${name}" DBQ. List everything that could lead to the form being returned or a new exam being ordered: missing measurements, vague phrases, unsupported conclusions, and statements that conflict with each other. Quote the exact words from my draft for each problem. Do not rewrite my findings.
-
-Draft:
-[PASTE DRAFT HERE]`],
-   ["5. Check wording for sameness","Helps you keep each report individual.",
-`Compare these two fictional DBQ sections. Point out phrases that are identical or nearly identical. For each, tell me what individual detail from the notes I could state instead. Do not change any clinical facts.
-
-Section A:
-[PASTE]
-Section B:
-[PASTE]`]
-  ];
-  $("#promptList").innerHTML=P.map((p,i)=>`<div class="prompt"><header><div><b>${esc(p[0])}</b><div class="small muted">${esc(p[1])}</div></div><button class="btn sm" data-cp="${i}">Copy prompt</button></header><pre>${esc(p[2])}</pre></div>`).join("");
-  $("#promptList").onclick=e=>{const b=e.target.closest("[data-cp]");if(b)copy(P[b.dataset.cp][2])};
+ const name=STUDIO[$("#pForm").value].name, type=$("#requestType").value;
+ if(!type){$("#promptList").textContent="Select a fictional request type to see the practice prompt.";return;}
+ const prompt=`SYNTHETIC TRAINING ONLY. Do not enter real or de-identified claimant information, records, screenshots, or opinions. Review only a supplied fictional ${name} exercise. Selected request: ${type}. Exact fictional question and assigned standard (if any): [SUPPLIED FICTIONAL REQUEST]. Evidence: [SUPPLIED FICTIONAL EVIDENCE]. Separate lay reports, dated records, observed measurements, estimates and missing information. Flag inconsistencies and ask what is missing. Do not draft or interpret a medical opinion, assume a probability standard, guess a finding, certify sufficiency or adjudicate. If no opinion is requested, do not outline one.`;
+ $("#promptList").innerHTML=`<div class="prompt"><header><b>Synthetic documentation check</b><button class="btn sm" id="copySyntheticPrompt">Copy synthetic prompt</button></header><pre>${esc(prompt)}</pre></div>`;
+ $("#copySyntheticPrompt").onclick=()=>copy(prompt);
 }
+$("#requestType").addEventListener("change",renderPrompts);
 $("#pForm").addEventListener("change",renderPrompts); renderPrompts();
 $("#outEx").innerHTML=[
  ["bad","Weak: the AI invented details","Prompt: \"Write my knee ROM section.\"\nOutput: \"Flexion 0 to 90 degrees with pain, extension 0 degrees, no instability.\"\nProblem: you gave no measurements. The AI made them up.","Fix: paste your notes and ask it to list missing details as questions."],
