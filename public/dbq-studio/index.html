@@ -246,7 +246,7 @@ html:root .herocard .btn.ghost:hover{background:#fff;color:#071c45;border-color:
     <button class="brand" data-go="start" aria-label="DBQ Studio home"><span class="mark">DQ</span><span class="bn">DBQ Studio</span></button>
     <nav class="tabs" role="tablist" aria-label="Studio sections" id="tabs"></nav>
     <a class="btn sm ghost" href="/dbq-studio/course.html" style="text-decoration:none">Examiner path</a>
-    <button class="btn sm" data-go="signin">Sign in</button>
+    <button class="btn sm" data-go="signin">Access options</button>
   </div>
 </header>
 
@@ -302,7 +302,7 @@ html:root .herocard .btn.ghost:hover{background:#fff;color:#071c45;border-color:
 <!-- SIGN IN -->
 <section class="view" id="v-signin">
   <div class="stack" style="align-items:center;text-align:center;gap:22px">
-    <span class="eyebrow">Sign in</span>
+    <span class="eyebrow">Access options</span>
     <h1>Three ways in</h1>
     <p class="lede">Preview each option. This is a prototype, so nothing you type is sent or saved.</p>
     <div class="seg" role="tablist" id="seg" aria-label="Sign-in options"></div>
@@ -871,9 +871,9 @@ const nG=Object.keys(STUDIO).length; $("#nForms").textContent=nG; $("#nCats").te
 
 /* ---------- sign-in previews ---------- */
 const SIGN=[
- ["A","Examiner",`<h2>Sign in to your studio</h2><input class="inp" type="email" placeholder="Email" aria-label="Email"><input class="inp" type="password" placeholder="Password" aria-label="Password"><input class="inp" type="text" placeholder="NPI (optional, for certificates)" aria-label="NPI"><label class="chk"><input type="checkbox"> I will use fictional cases only</label><button class="btn primary lg" type="submit">Sign in</button><button class="btn ghost" type="button" data-fake>Create account</button>`,"Best for saving progress and issuing completion certificates. The checkbox sets the data rule before anyone types a case."],
+ ["A","Examiner",`<h2>Start the examiner path</h2><p class="muted">No account or credentials are needed for this prototype. Use only fictional examples.</p><a class="btn primary lg" href="/dbq-studio/course.html">Open the course</a>`],
  ["B","Try it first",`<h2>Complete a sample DBQ in 10 minutes</h2><p class="muted">No account needed. Start with the knee example and see how the coach works.</p><button class="btn primary lg" type="button" data-go="build">Start the knee example</button><button class="btn ghost" type="button" data-go="library">Pick another condition</button><p class="fine">Sign in later to save your work.</p>`,"Best for first visits. A new examiner sees the value before deciding to sign up. Recommended as the public front door."],
- ["C","Organization",`<h2>Train your whole exam team</h2><input class="inp" type="email" placeholder="Work email" aria-label="Work email"><input class="inp" type="text" placeholder="Organization name" aria-label="Organization name"><button class="btn primary lg" type="submit">Request team access</button><button class="btn ghost" type="button" data-fake>Sign in with organization SSO</button>`,"Best for clinic groups and schools. Adds team dashboards and a shared prompt library later."]
+ ["C","Organization",`<h2>Team training preview</h2><p class="muted">This prototype does not collect organization information or provide a team sign-in.</p><a class="btn primary lg" href="/dbq-studio/course.html">Explore the course</a>`]
 ];
 function renderSign(i){
   $("#seg").innerHTML=SIGN.map((s,j)=>`<button role="tab" data-sg="${j}" aria-selected="${j===i}">${s[0]} &middot; ${s[1]}</button>`).join("");
