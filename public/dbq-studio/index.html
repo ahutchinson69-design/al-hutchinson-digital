@@ -234,13 +234,18 @@ ul.plain{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
 html:root .herocard .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}
 html:root .herocard .btn.ghost:hover{background:#fff;color:#071c45;border-color:#fff}
 </style>
+
+<style>
+:root{--bg:#eaf4ff;--bg2:#dcecff;--panel:#ffffff;--panel2:#e8f3ff;--navy:#102a43;--accent:#174b83;--accent-bg:#d6eaff;--red:#a61b29;--red-bg:#fdecec;--warn:#684900;--warn-bg:#fff0bd;--glass:rgba(234,244,255,.92)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#102a43;--bg2:#162f4a;--panel:#203e5d;--panel2:#1a3652;--navy:#274f78;--accent:#a6d1ff;--accent-bg:#173d68;--warn:#ffe092;--warn-bg:#44381b;--glass:rgba(16,42,67,.94)}}
+</style>
 </head>
 <body>
 <header class="top">
   <div class="top-in">
     <button class="brand" data-go="start" aria-label="DBQ Studio home"><span class="mark">DQ</span><span class="bn">DBQ Studio</span></button>
     <nav class="tabs" role="tablist" aria-label="Studio sections" id="tabs"></nav>
-    <a class="btn sm ghost" href="/dbq-studio/course.html" style="text-decoration:none">Course</a>
+    <a class="btn sm ghost" href="/dbq-studio/course.html" style="text-decoration:none">Examiner path</a>
     <button class="btn sm" data-go="signin">Sign in</button>
   </div>
 </header>
@@ -256,7 +261,7 @@ html:root .herocard .btn.ghost:hover{background:#fff;color:#071c45;border-color:
     <div class="stripe" aria-hidden="true"></div>
     <span class="eyebrow">A training studio for clinicians</span>
     <h1>Write a DBQ that <span class="grad">holds up.</span></h1>
-    <p class="lede">Fill out any public VA disability questionnaire with a coach beside you. Then sharpen your own findings with AI prompts that never invent them.</p>
+    <p class="lede">Learn the transition from clinician to examiner. Practice documenting fictional findings, trace a real public form, and check your work before QA.</p><p><a class="btn primary" href="/dbq-studio/course.html" style="text-decoration:none">Start the examiner path</a></p>
     <div class="row center">
       <button class="btn primary lg" data-go="build">Try the builder</button>
       <button class="btn ghost lg" data-go="library">Browse all forms</button>
@@ -291,7 +296,7 @@ html:root .herocard .btn.ghost:hover{background:#fff;color:#071c45;border-color:
     <div class="stack" style="gap:10px"><h2>Three companions are next.</h2><p>Veteran Claims Navigator, Preceptor Playbook and Clinician Agent Builder.</p></div>
     <button class="btn lg" data-go="more">See the plans</button>
   </div>
-  <p class="fine legal">Independent training tool. Not affiliated with or endorsed by the Department of Veterans Affairs. Use synthetic or fully de-identified cases only.</p>
+  <p class="fine legal">Independent training tool. Not affiliated with or endorsed by the Department of Veterans Affairs. Use fictional cases only. Never paste actual claimant information.</p>
 </section>
 
 <!-- SIGN IN -->
@@ -364,7 +369,7 @@ html:root .herocard .btn.ghost:hover{background:#fff;color:#071c45;border-color:
         <h3>Ground rules</h3>
         <ul class="plain rules" style="margin-top:12px">
           <li><b>You are the examiner.</b> Every finding comes from your own exam and the records you reviewed.</li>
-          <li><b>No identifiers.</b> Use only an AI tool your employer or practice has approved for health information. Otherwise paste de-identified notes.</li>
+          <li><b>No identifiers.</b> Use fictional materials here. Follow your employer’s policies and authorized systems for real records.</li>
           <li><b>Give it facts, ask for structure.</b> Tell it to list missing details as questions for you.</li>
           <li><b>Rewrite every rationale in your own words.</b> Repeated wording across veterans looks like a template.</li>
           <li><b>Read it against the form.</b> Check each line against what you found before you sign.</li>
@@ -866,7 +871,7 @@ const nG=Object.keys(STUDIO).length; $("#nForms").textContent=nG; $("#nCats").te
 
 /* ---------- sign-in previews ---------- */
 const SIGN=[
- ["A","Examiner",`<h2>Sign in to your studio</h2><input class="inp" type="email" placeholder="Email" aria-label="Email"><input class="inp" type="password" placeholder="Password" aria-label="Password"><input class="inp" type="text" placeholder="NPI (optional, for certificates)" aria-label="NPI"><label class="chk"><input type="checkbox"> I will use synthetic or de-identified cases only</label><button class="btn primary lg" type="submit">Sign in</button><button class="btn ghost" type="button" data-fake>Create account</button>`,"Best for saving progress and issuing completion certificates. The checkbox sets the data rule before anyone types a case."],
+ ["A","Examiner",`<h2>Sign in to your studio</h2><input class="inp" type="email" placeholder="Email" aria-label="Email"><input class="inp" type="password" placeholder="Password" aria-label="Password"><input class="inp" type="text" placeholder="NPI (optional, for certificates)" aria-label="NPI"><label class="chk"><input type="checkbox"> I will use fictional cases only</label><button class="btn primary lg" type="submit">Sign in</button><button class="btn ghost" type="button" data-fake>Create account</button>`,"Best for saving progress and issuing completion certificates. The checkbox sets the data rule before anyone types a case."],
  ["B","Try it first",`<h2>Complete a sample DBQ in 10 minutes</h2><p class="muted">No account needed. Start with the knee example and see how the coach works.</p><button class="btn primary lg" type="button" data-go="build">Start the knee example</button><button class="btn ghost" type="button" data-go="library">Pick another condition</button><p class="fine">Sign in later to save your work.</p>`,"Best for first visits. A new examiner sees the value before deciding to sign up. Recommended as the public front door."],
  ["C","Organization",`<h2>Train your whole exam team</h2><input class="inp" type="email" placeholder="Work email" aria-label="Work email"><input class="inp" type="text" placeholder="Organization name" aria-label="Organization name"><button class="btn primary lg" type="submit">Request team access</button><button class="btn ghost" type="button" data-fake>Sign in with organization SSO</button>`,"Best for clinic groups and schools. Adds team dashboards and a shared prompt library later."]
 ];
@@ -971,7 +976,7 @@ $("#pForm").innerHTML=$("#formSel").innerHTML;
 function renderPrompts(){
   const k=$("#pForm").value, name=STUDIO[k].name, items=KEY[k].map(x=>"- "+x).join("\n");
   const P=[
-   ["1. Find what is missing","Run this on your own de-identified draft before you sign.",
+   ["1. Find what is missing","Practice only with a fictional draft. Follow your employer’s authorized workflow for real reports.",
 `You are helping me review a draft of the "${name}" Disability Benefits Questionnaire. I am the examiner and I will make all clinical findings.
 
 For each section of the form, tell me whether my draft is complete, vague, or missing. A complete ${name} DBQ includes:
@@ -982,10 +987,10 @@ Rules:
 - For each gap, write a short question I should answer from my own exam.
 - Flag any place where two sections disagree.
 
-My de-identified draft:
+Fictional practice draft:
 [PASTE DRAFT HERE]`],
    ["2. Turn my exam notes into section language","Use when your notes are shorthand and the DBQ needs full sentences.",
-`Below are my de-identified exam notes for the "${name}" DBQ. Rewrite them as clear, specific findings for the section I name, using only facts in my notes.
+`Below are fictional exam notes for the "${name}" DBQ. Rewrite them as clear, specific findings for the section I name, using only facts in my notes.
 
 If a detail the form asks for is not in my notes, do not guess. Add it to a list titled "Questions for the examiner."
 
@@ -1012,7 +1017,7 @@ Facts:
 Draft:
 [PASTE DRAFT HERE]`],
    ["5. Check wording for sameness","Helps you keep each report individual.",
-`Compare these two de-identified DBQ sections that I wrote for different veterans. Point out phrases that are identical or nearly identical. For each, tell me what individual detail from the notes I could state instead. Do not change any clinical facts.
+`Compare these two fictional DBQ sections. Point out phrases that are identical or nearly identical. For each, tell me what individual detail from the notes I could state instead. Do not change any clinical facts.
 
 Section A:
 [PASTE]
